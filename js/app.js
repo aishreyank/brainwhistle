@@ -131,6 +131,7 @@
       <p class="note" role="status"></p>
       <button class="alt" data-do="reset">Erase all progress</button>
       <h2>What the scores mean</h2><p class="sub">They show how you are doing at these nine games, and practice will raise them. Whether that carries over to everyday memory or focus is still debated by researchers, so enjoy it as a daily habit. It is not a medical or IQ test.</p>
+      ${inClaude ? '' : '<p class="links"><a href="privacy.html">Privacy</a><a href="font-licence.txt" target="_blank" rel="noopener">Font licence</a></p>'}
     </section>`;
     $('#code').value = draft;
   };

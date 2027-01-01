@@ -32,6 +32,10 @@ Then open http://localhost:8000.
 2. Commit and push to `main`. GitHub Pages puts it online at https://aishreyank.github.io/brainwhistle/ a minute or so later.
 3. On the phone, open the app once to download the update. It shows the next time it is opened.
 
+## Privacy and licences
+
+The app collects nothing; see `privacy.html`. The fonts are under the SIL Open Font License; see `font-licence.txt`.
+
 ## Where things are
 
 - `js/core.js`: levels, daily plan, streaks, saving, backups, sound
