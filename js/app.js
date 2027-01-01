@@ -121,7 +121,7 @@
     const set = W.state.set;
     view.innerHTML = `<section class="sets"><header class="top"><h1>Settings</h1></header>
       <h2>Rounds a day</h2><div class="seg" role="group" aria-label="Rounds a day">${W.sizes.map(n => `<button data-size="${n}" aria-pressed="${n === set.size}">${n}</button>`).join('')}</div>
-      <p class="sub">A round takes a minute or two. Seven covers every skill every day.</p>
+      <p class="sub">A round takes a minute or two. Every day includes at least one game about people\u2019s names.</p>
       <div class="row"><span><b>Sound</b><br>Follows your phone\u2019s silent switch</span><button class="sw" role="switch" aria-checked="${set.sound}" aria-label="Sound" data-do="sound"><i></i></button></div>
       ${!installed && !inClaude ? '<h2>Put it on your Home Screen</h2><ol><li>Open this page in Safari on your iPhone.</li><li>Tap the Share button.</li><li>Choose Add to Home Screen, then Add.</li></ol>' : ''}
       <h2>Your progress</h2><p class="sub">${kept()}</p>
@@ -130,7 +130,7 @@
       <button class="alt" data-do="restore">Restore</button>
       <p class="note" role="status"></p>
       <button class="alt" data-do="reset">Erase all progress</button>
-      <h2>What the scores mean</h2><p class="sub">They show how you are doing at these seven games, and practice will raise them. Whether that carries over to everyday memory or focus is still debated by researchers, so enjoy it as a daily habit. It is not a medical or IQ test.</p>
+      <h2>What the scores mean</h2><p class="sub">They show how you are doing at these nine games, and practice will raise them. Whether that carries over to everyday memory or focus is still debated by researchers, so enjoy it as a daily habit. It is not a medical or IQ test.</p>
     </section>`;
     $('#code').value = draft;
   };

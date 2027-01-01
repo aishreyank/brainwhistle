@@ -11,6 +11,8 @@ A brain-training app for iPhone. Each day it stacks up a few short games, and ev
 | Make Weight | Problem solving | Pick weights that add up exactly |
 | Printer's Pie | Language | Put spilled letters back into a word |
 | Turnkey | Spatial | Match a key that has been turned |
+| Name Drop | Names | Meet people, then put a name to each face |
+| Small Talk | People | Remember who said what, then find their face |
 
 It is a plain web app: no build step, no accounts, no tracking. Progress stays on the phone.
 
@@ -34,6 +36,7 @@ Then open http://localhost:8000.
 
 - `js/core.js`: levels, daily plan, streaks, saving, backups, sound
 - `js/play.js`: runs a round (timer, pause, scoring, difficulty)
+- `js/people.js`: the names, facts and drawn faces for the two people games (all made up)
 - `js/games/`: one file per game. Each level's settings are in a short table near the top
 - `js/app.js`: the screens
 - `js/cloud.js`: used only when the app runs as a page on claude.ai, to save progress privately there

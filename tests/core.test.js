@@ -26,12 +26,14 @@ test('the daily plan is the same all day, has no repeats, and reaches every skil
     for (let i = 0; i < 60; i++) {
       const d = W.addDays('2027-01-01', i), plan = W.plan(s, d);
       assert.equal(new Set(plan).size, size);
+      assert.ok(plan.some(g => W.social.includes(g)), 'a names game every day');
+      W.sizes.forEach(n => { const k = Math.min(n, size); assert.deepEqual(W.makePlan(s.log, d, n).slice(0, k), plan.slice(0, k)); });
       W.record(s, round(d, plan[0]));
       assert.deepEqual(W.plan(s, d), plan);
       plan.slice(1).forEach(g => W.record(s, round(d, g)));
-      plan.forEach(g => { assert.ok(i - (seen[g] ?? i) <= Math.ceil(7 / size) + 1, `${g} waited too long at size ${size}`); seen[g] = i; });
+      plan.forEach(g => { assert.ok(i - (seen[g] ?? i) <= Math.ceil(7 / (size - 1)) + 1, `${g} waited too long at size ${size}`); seen[g] = i; });
     }
-    assert.equal(Object.keys(seen).length, 7);
+    assert.equal(Object.keys(seen).length, W.order.length);
   }
 });
 

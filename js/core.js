@@ -5,8 +5,9 @@
   const W = root.W = root.W || {};
 
   W.games = {};
-  W.order = ['lanterns', 'bellwether', 'sardine', 'luggage', 'weight', 'pie', 'turnkey'];
-  W.firstDay = ['lanterns', 'sardine', 'weight', 'luggage', 'bellwether', 'turnkey', 'pie'];
+  W.order = ['lanterns', 'bellwether', 'sardine', 'luggage', 'weight', 'pie', 'turnkey', 'namedrop', 'smalltalk']; // add new games at the end: backups store the position
+  W.firstDay = ['lanterns', 'sardine', 'namedrop', 'weight', 'luggage', 'smalltalk', 'bellwether', 'turnkey', 'pie'];
+  W.social = ['namedrop', 'smalltalk'];
   W.sizes = [3, 4, 5, 7];
   W.MAX = 12;
   W.speed = 1; // the tests raise this to play rounds faster
@@ -71,16 +72,19 @@
   W.best = (log, g) => W.rounds(log, g).reduce((m, e) => Math.max(m, e.s), 0);
   W.startLevel = (log, g) => { const r = W.rating(log, g); return r === null ? 1 : Math.max(1, r - 0.7); };
 
-  // Skills left alone longest come first, then the bluntest ones.
+  // Skills left alone longest come first, then the bluntest ones. One of the first three is always about people's names,
+  // and a longer plan only ever adds to a shorter one.
   W.makePlan = (log, day, size) => {
     const past = log.filter(e => e.d < day);
     if (!past.length) return W.firstDay.slice(0, size);
     const last = {}, rate = {};
     past.forEach(e => { last[e.g] = e.d; });
     W.order.forEach(g => { rate[g] = W.rating(past, g) || 0; });
-    return W.shuffle(W.order, W.seeded(day))
-      .sort((a, b) => (last[a] || '').localeCompare(last[b] || '') || rate[a] - rate[b])
-      .slice(0, size);
+    const all = W.shuffle(W.order, W.seeded(day))
+      .sort((a, b) => (last[a] || '').localeCompare(last[b] || '') || rate[a] - rate[b]);
+    const at = all.findIndex(g => W.social.includes(g));
+    if (at > 2) all.splice(2, 0, all.splice(at, 1)[0]);
+    return all.slice(0, size);
   };
   W.plan = (s, day) => s.days[day] || W.makePlan(s.log, day, s.set.size);
 
