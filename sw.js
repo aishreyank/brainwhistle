@@ -1,6 +1,6 @@
 /* Keeps the whole app on the phone so it opens without a connection.
    Change VERSION with every release: that is what makes phones fetch the new files. */
-const VERSION = 'brainwhistle-1';
+const VERSION = 'brainwhistle-2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/fonts.css', 'css/app.css',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
